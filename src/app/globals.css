@@ -247,6 +247,11 @@
     min-height: 170svh;
   }
 
+  /* Pinned scroll distance for the About video: longer = more resistance. */
+  .about-video-track {
+    height: 300svh;
+  }
+
   .outline-number {
     color: transparent;
     -webkit-text-stroke: 1.5px #0b0c0e;
@@ -384,6 +389,20 @@
     animation: pulse-dot 2.4s ease-in-out infinite;
   }
 
+  /* Scroll hint: a dot dropping inside a mouse outline */
+  .scroll-cue::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    width: 2px;
+    height: 4px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: currentColor;
+    animation: scroll-cue 1.8s var(--ease-loop) infinite;
+  }
+
   .shake {
     animation: shake 250ms var(--ease-loop) 1;
   }
@@ -463,6 +482,20 @@
   50% {
     opacity: 0.35;
     transform: scale(0.72);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
   }
 }
 

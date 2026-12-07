@@ -34,8 +34,8 @@ export const en: Dictionary = {
     title: "We build our own technology.",
     intro: "Gooma is an IT company building its own products and technology.",
     cta: "Meet us",
+    secondary: "Products",
     scroll: "SCROLL",
-    city: "TASHKENT · UZ",
   },
   about: {
     index: "01",
@@ -121,12 +121,6 @@ export const en: Dictionary = {
       submit: "Send",
       submitting: "Sending",
       note: "Your details are used only to reply to you.",
-      sentence: {
-        nameBefore: "My name is",
-        contactBefore: "Contact me via",
-        contactAfter: ".",
-        messageBefore: "What I want to say:",
-      },
       honeypot: "Website",
       errors: {
         name: "Please enter your name.",
@@ -141,6 +135,23 @@ export const en: Dictionary = {
       again: "Write again",
     },
     contactsTitle: "Reach us",
+    steps: {
+      title: "What happens next",
+      items: [
+        {
+          title: "We read your message",
+          text: "Our team reviews every request personally.",
+        },
+        {
+          title: "We get back to you",
+          text: "We reply through the phone, Telegram or email you leave.",
+        },
+        {
+          title: "We agree on next steps",
+          text: "If needed, we set up a call or a meeting.",
+        },
+      ],
+    },
     labels: {
       phone: "Phone",
       telegram: "Telegram",
@@ -156,6 +167,8 @@ export const en: Dictionary = {
     rights: "All rights reserved.",
     made: "Built in Tashkent.",
     backToTop: "Back to top",
+    ctaTitle: "Have an idea?",
+    cta: "Write to us",
   },
   productPage: {
     back: "Products",

@@ -9,7 +9,6 @@ import {
 } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { LOOP_PATH } from "@/components/ui/LoopMark";
-import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/content/types";
 
 type RoadmapProps = {
@@ -115,23 +114,24 @@ export function Roadmap({ dict }: RoadmapProps) {
             {dict.roadmap.stages.map((stage, index) => (
               <li
                 key={stage.key}
-                className={cn(
-                  "grid-12 border-b border-line py-8 sm:py-10",
-                  index === 0 && "bg-bg/75 backdrop-blur-[2px]",
-                  index === 1 && "bg-bg/75 backdrop-blur-[2px]",
-                )}
+                className="grid-12 border-b border-line bg-bg/80 py-8 backdrop-blur-[3px] sm:py-10"
               >
-                <div className="col-span-12 flex items-baseline justify-between gap-6 sm:col-span-4">
+                <div className="col-span-12 flex items-baseline gap-4 sm:col-span-4">
+                  <span className="mono-label w-6 shrink-0 text-[10px] tabular-nums text-muted">
+                    0{index + 1}
+                  </span>
                   <h3 className="font-display text-[clamp(1.7rem,3vw,2.6rem)] font-semibold leading-none tracking-[-0.03em]">
                     {stage.title}
                   </h3>
-                  <span className="mono-label text-[10px] text-muted">0{index + 1}</span>
                 </div>
-                <div className="col-span-12 mt-5 sm:col-span-7 sm:col-start-6 sm:mt-0">
+                <div className="col-span-12 mt-5 pl-10 sm:col-span-7 sm:col-start-6 sm:mt-0 sm:pl-0">
                   {stage.items.length > 0 ? (
-                    <ul className="flex flex-wrap gap-x-8 gap-y-2">
+                    <ul className="flex flex-wrap gap-2.5">
                       {stage.items.map((item) => (
-                        <li key={item} className="text-[16px] font-medium">
+                        <li
+                          key={item}
+                          className="rounded-full border border-line bg-bg px-4 py-2 text-[15px] font-medium tracking-[-0.01em]"
+                        >
                           {item}
                         </li>
                       ))}

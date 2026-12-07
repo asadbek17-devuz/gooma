@@ -21,8 +21,42 @@ type ContactFormProps = {
 type Status = "idle" | "loading" | "success";
 type TextField = "name" | "contact" | "message";
 
-const inputClass =
-  "inline-block min-h-[52px] max-w-full rounded-[14px] border border-[#0B0C0E]/25 bg-white/25 px-4 py-1 text-left font-display sm:min-h-12 sm:px-3 sm:text-center font-semibold leading-[1.15] tracking-[-0.03em] text-[#0B0C0E] outline-none transition-[border-color,background-color,box-shadow] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] placeholder:font-normal placeholder:text-[#0B0C0E]/40 hover:border-[#0B0C0E]/50 focus:border-[#0B0C0E] focus:bg-white/45 focus:shadow-[0_0_0_3px_rgb(11_12_14/0.12)] disabled:opacity-60";
+const controlClass =
+  "w-full rounded-[14px] border border-[#0B0C0E]/20 bg-white/35 px-4 text-[16px] font-medium tracking-[-0.01em] text-[#0B0C0E] outline-none transition-[border-color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] placeholder:font-normal placeholder:text-[#0B0C0E]/45 hover:border-[#0B0C0E]/40 focus:border-[#0B0C0E] focus:bg-white/60 focus:shadow-[0_0_0_4px_rgb(11_12_14/0.1)] disabled:opacity-60 sm:text-[17px]";
+
+const errorClass = "shake border-[#7A0F12]! bg-white/45! focus:shadow-[0_0_0_4px_rgb(122_15_18/0.15)]!";
+
+type FieldProps = {
+  id: string;
+  label: string;
+  error?: string;
+  aside?: React.ReactNode;
+  children: React.ReactNode;
+};
+
+function Field({ id, label, error, aside, children }: FieldProps) {
+  return (
+    <div className="flex flex-col">
+      <div className="mb-2.5 flex items-baseline justify-between gap-4">
+        <label htmlFor={id} className="mono-label text-[11px] text-[#0B0C0E]/75">
+          {label}
+          <span aria-hidden className="ml-1 text-[#0B0C0E]/45">
+            *
+          </span>
+        </label>
+        {aside ? (
+          <span className="mono-label text-[10px] text-[#0B0C0E]/50">{aside}</span>
+        ) : null}
+      </div>
+      {children}
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-2 text-[13px] font-medium text-[#7A0F12]">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
 export function ContactForm({ dict }: ContactFormProps) {
   const reduced = useReducedMotion();
@@ -169,14 +203,10 @@ export function ContactForm({ dict }: ContactFormProps) {
       onSubmit={onSubmit}
       noValidate
       aria-busy={status === "loading"}
-      className="flex flex-col gap-7 rounded-[24px] border border-[#0B0C0E]/15 bg-white/15 p-5 shadow-[0_24px_60px_-40px_rgb(11_12_14/0.5)] sm:gap-9 sm:rounded-[28px] sm:p-8 lg:rounded-[32px] lg:p-10 xl:p-12"
+      className="flex flex-col gap-6 rounded-[24px] border border-[#0B0C0E]/15 bg-white/15 p-5 shadow-[0_24px_60px_-40px_rgb(11_12_14/0.5)] sm:gap-7 sm:rounded-[28px] sm:p-8 lg:rounded-[32px] lg:p-10"
     >
-      <div className="font-display text-[clamp(1.3125rem,1rem_+_1.1vw,2rem)] font-semibold leading-[1.35] tracking-[-0.03em] text-[#0B0C0E]">
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-2">
-          <label htmlFor="contact-name" className="sr-only">
-            {f.name}
-          </label>
-          <span>{f.sentence.nameBefore}</span>
+      <div className="grid gap-6 sm:grid-cols-2 sm:gap-5">
+        <Field id="contact-name" label={f.name} error={errors.name}>
           <input
             ref={nameRef}
             id="contact-name"
@@ -190,21 +220,11 @@ export function ContactForm({ dict }: ContactFormProps) {
             disabled={status === "loading"}
             aria-invalid={Boolean(errors.name) || undefined}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
-            className={cn(inputClass, "w-full min-w-0 sm:w-[12ch]", errors.name && "shake border-[#7A0F12]")}
+            className={cn(controlClass, "h-14", errors.name && errorClass)}
           />
-          <span aria-hidden className="hidden sm:inline">.</span>
-        </div>
-        {errors.name ? (
-          <p id="contact-name-error" role="alert" className="mono-label mt-2 text-[10px] text-[#7A0F12]">
-            {errors.name}
-          </p>
-        ) : null}
+        </Field>
 
-        <div className="mt-6 flex flex-col gap-2 sm:mt-4 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 sm:gap-y-2">
-          <label htmlFor="contact-contact" className="sr-only">
-            {f.contact}
-          </label>
-          <span>{f.sentence.contactBefore}</span>
+        <Field id="contact-contact" label={f.contact} error={errors.contact}>
           <input
             ref={contactRef}
             id="contact-contact"
@@ -218,65 +238,41 @@ export function ContactForm({ dict }: ContactFormProps) {
             disabled={status === "loading"}
             aria-invalid={Boolean(errors.contact) || undefined}
             aria-describedby={errors.contact ? "contact-contact-error" : undefined}
-            className={cn(
-              inputClass,
-              "w-full min-w-0 sm:w-auto sm:min-w-[14ch] sm:flex-1",
-              errors.contact && "shake border-[#7A0F12]",
-            )}
+            className={cn(controlClass, "h-14", errors.contact && errorClass)}
           />
-          <span>{f.sentence.contactAfter}</span>
-        </div>
-        {errors.contact ? (
-          <p
-            id="contact-contact-error"
-            role="alert"
-            className="mono-label mt-2 text-[10px] text-[#7A0F12]"
-          >
-            {errors.contact}
-          </p>
-        ) : null}
-
-        <div className="mt-6 sm:mt-8">
-          <label htmlFor="contact-message" className="block">
-            {f.sentence.messageBefore}
-          </label>
-          <textarea
-            ref={messageRef}
-            id="contact-message"
-            name="message"
-            value={values.message}
-            onChange={(event) => update("message", event.target.value)}
-            placeholder={f.messagePlaceholder}
-            rows={4}
-            maxLength={2000}
-            required
-            disabled={status === "loading"}
-            aria-invalid={Boolean(errors.message) || undefined}
-            aria-describedby={errors.message ? "contact-message-error" : undefined}
-            className={cn(
-              inputClass,
-              "mt-3 block min-h-36 w-full resize-y rounded-[20px] px-4 py-3.5 text-[clamp(1.125rem,1rem_+_0.5vw,1.5rem)] leading-[1.3] sm:min-h-40 sm:px-5 sm:py-4 sm:text-left",
-              errors.message && "shake border-[#7A0F12]",
-            )}
-          />
-          <div className="mt-2 flex items-start justify-between gap-4">
-            {errors.message ? (
-              <p
-                id="contact-message-error"
-                role="alert"
-                className="mono-label text-[10px] text-[#7A0F12]"
-              >
-                {errors.message}
-              </p>
-            ) : (
-              <span />
-            )}
-            <span className="mono-label shrink-0 text-[10px] tabular-nums text-[#0B0C0E]/50">
-              {values.message.length}/2000
-            </span>
-          </div>
-        </div>
+        </Field>
       </div>
+
+      <Field
+        id="contact-message"
+        label={f.message}
+        error={errors.message}
+        aside={
+          <span className="tabular-nums">
+            {values.message.length}/2000
+          </span>
+        }
+      >
+        <textarea
+          ref={messageRef}
+          id="contact-message"
+          name="message"
+          value={values.message}
+          onChange={(event) => update("message", event.target.value)}
+          placeholder={f.messagePlaceholder}
+          rows={5}
+          maxLength={2000}
+          required
+          disabled={status === "loading"}
+          aria-invalid={Boolean(errors.message) || undefined}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
+          className={cn(
+            controlClass,
+            "block min-h-40 resize-y py-3.5 leading-[1.5]",
+            errors.message && errorClass,
+          )}
+        />
+      </Field>
 
       <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden>
         <label htmlFor="website-hp">{f.honeypot}</label>
@@ -292,20 +288,20 @@ export function ContactForm({ dict }: ContactFormProps) {
         />
       </div>
 
-      <div aria-live="polite" className="flex flex-col gap-1">
+      <div aria-live="polite" className="flex flex-col gap-1 empty:hidden">
         {errors.form ? (
-          <p role="alert" className="mono-label text-[10px] text-[#7A0F12]">
+          <p role="alert" className="rounded-[12px] border border-[#7A0F12]/30 bg-white/40 px-4 py-3 text-[14px] font-medium text-[#7A0F12]">
             {errors.form}
           </p>
         ) : null}
         {rateMessage ? (
-          <p role="alert" className="mono-label text-[10px] text-[#7A0F12]">
+          <p role="alert" className="rounded-[12px] border border-[#7A0F12]/30 bg-white/40 px-4 py-3 text-[14px] font-medium text-[#7A0F12]">
             {rateMessage}
           </p>
         ) : null}
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-[#0B0C0E]/20 pt-6 sm:flex-row sm:items-center sm:gap-6 sm:pt-7">
+      <div className="flex flex-col gap-4 border-t border-[#0B0C0E]/15 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <LoopButton
           type="submit"
           wrapperClassName="w-full sm:w-auto"
@@ -316,7 +312,7 @@ export function ContactForm({ dict }: ContactFormProps) {
         >
           {status === "loading" ? f.submitting : f.submit}
         </LoopButton>
-        <p className="max-w-[36ch] text-[13px] leading-snug text-[#0B0C0E]/65">{f.note}</p>
+        <p className="max-w-[34ch] text-[13px] leading-snug text-[#0B0C0E]/65 sm:order-first">{f.note}</p>
       </div>
     </form>
   );

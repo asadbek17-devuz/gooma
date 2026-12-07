@@ -34,8 +34,8 @@ export const uz: Dictionary = {
     title: "Oʻz texnologiyamizni quramiz.",
     intro: "Gooma — oʻz mahsulotlari va texnologiyalarini quradigan IT kompaniya.",
     cta: "Biz bilan tanishing",
+    secondary: "Mahsulotlar",
     scroll: "PASTGA",
-    city: "TOSHKENT · UZ",
   },
   about: {
     index: "01",
@@ -121,12 +121,6 @@ export const uz: Dictionary = {
       submit: "Yuborish",
       submitting: "Yuborilmoqda",
       note: "Maʼlumotlaringiz faqat javob berish uchun ishlatiladi.",
-      sentence: {
-        nameBefore: "Mening ismim",
-        contactBefore: "Men bilan",
-        contactAfter: "orqali bogʻlaning.",
-        messageBefore: "Aytmoqchi boʻlganim:",
-      },
       honeypot: "Veb-sayt",
       errors: {
         name: "Ismingizni yozing.",
@@ -141,6 +135,23 @@ export const uz: Dictionary = {
       again: "Yana yozish",
     },
     contactsTitle: "Bogʻlanish",
+    steps: {
+      title: "Keyin nima boʻladi",
+      items: [
+        {
+          title: "Xabaringizni oʻqiymiz",
+          text: "Har bir murojaatni jamoamiz shaxsan koʻrib chiqadi.",
+        },
+        {
+          title: "Siz bilan bogʻlanamiz",
+          text: "Qoldirgan telefon, Telegram yoki emailingiz orqali javob beramiz.",
+        },
+        {
+          title: "Keyingi qadamni kelishamiz",
+          text: "Kerak boʻlsa, qoʻngʻiroq yoki uchrashuv belgilaymiz.",
+        },
+      ],
+    },
     labels: {
       phone: "Telefon",
       telegram: "Telegram",
@@ -156,6 +167,8 @@ export const uz: Dictionary = {
     rights: "Barcha huquqlar himoyalangan.",
     made: "Toshkentda qurilgan.",
     backToTop: "Yuqoriga",
+    ctaTitle: "Gʻoyangiz bormi?",
+    cta: "Bizga yozing",
   },
   productPage: {
     back: "Mahsulotlar",

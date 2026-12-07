@@ -93,12 +93,13 @@ export function Products({ locale, dict }: ProductsProps) {
                       {product.name[locale]}
                     </h3>
 
+                    <p className="max-w-[52ch] pr-8 pt-4 text-[15px] leading-relaxed text-muted transition-[color,transform] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:translate-x-6 group-hover:text-bg/75 group-focus-visible:translate-x-6 group-focus-visible:text-bg/75">
+                      {product.tagline[locale]}
+                    </p>
+
                     <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
                       <div className="overflow-hidden">
-                        <p className="max-w-[56ch] pr-8 pt-6 text-[15px] leading-relaxed text-bg/70">
-                          {product.tagline[locale]}
-                        </p>
-                        <p className="mt-3 max-w-[64ch] pr-8 text-[14px] leading-relaxed text-bg/50">
+                        <p className="max-w-[64ch] translate-x-6 pr-8 pt-3 text-[14px] leading-relaxed text-bg/50">
                           {product.description[locale]}
                         </p>
                       </div>
@@ -113,9 +114,16 @@ export function Products({ locale, dict }: ProductsProps) {
                     />
                   </div>
 
-                  <span className="mono-label col-span-2 flex items-center justify-end gap-2 pt-1 text-[10px] text-muted opacity-0 transition-opacity duration-300 group-hover:text-bg/70 group-hover:opacity-100 group-focus-visible:text-bg/70 group-focus-visible:opacity-100">
-                    {dict.products.view}
-                    <span aria-hidden>→</span>
+                  <span className="col-span-2 flex items-center justify-end gap-3">
+                    <span className="mono-label text-[10px] opacity-0 transition-opacity duration-300 group-hover:text-bg/70 group-hover:opacity-100 group-focus-visible:text-bg/70 group-focus-visible:opacity-100">
+                      {dict.products.view}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line text-[16px] transition-[background-color,border-color,color,transform] duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-[#0B0C0E] group-focus-visible:-rotate-45 group-focus-visible:border-accent group-focus-visible:bg-accent group-focus-visible:text-[#0B0C0E]"
+                    >
+                      →
+                    </span>
                   </span>
                 </Link>
 
@@ -135,13 +143,20 @@ export function Products({ locale, dict }: ProductsProps) {
                     <span className="mono-label w-7 shrink-0 text-[10px] text-muted">
                       0{index + 1}
                     </span>
-                    <span
-                      className={cn(
-                        "flex-1 font-display text-[clamp(1.55rem,6vw,2.4rem)] font-semibold leading-none tracking-[-0.035em]",
-                        product.status === "ishlab" && "text-outline-accent",
-                      )}
-                    >
-                      {product.name[locale]}
+                    <span className="flex min-w-0 flex-1 flex-col gap-2">
+                      <span
+                        className={cn(
+                          "font-display text-[clamp(1.55rem,6vw,2.4rem)] font-semibold leading-none tracking-[-0.035em]",
+                          product.status === "ishlab" && "text-accent",
+                        )}
+                      >
+                        {product.name[locale]}
+                      </span>
+                      <Status
+                        status={product.status}
+                        label={dict.products.status[product.status]}
+                        className={cn("text-[10px]", isOpen ? "text-bg/60" : "text-muted")}
+                      />
                     </span>
                     <span
                       aria-hidden
@@ -170,12 +185,7 @@ export function Products({ locale, dict }: ProductsProps) {
                         <p className="mt-3 max-w-[44ch] text-[14px] leading-relaxed text-bg/50">
                           {product.description[locale]}
                         </p>
-                        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                          <Status
-                            status={product.status}
-                            label={dict.products.status[product.status]}
-                            className="text-bg/65"
-                          />
+                        <div className="mt-6 flex flex-wrap items-center justify-end gap-4">
                           <Link
                             href={`/${locale}/products/${product.slug}`}
                             className="pill group mono-label bg-bg px-5 text-[10px] text-fg hover:bg-accent hover:text-[#0B0C0E]"

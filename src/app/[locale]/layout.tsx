@@ -8,7 +8,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { IntroLoader } from "@/components/ui/IntroLoader";
 import { PageTransition } from "@/components/ui/PageTransition";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { getDictionary, htmlLang, isLocale, locales } from "@/lib/i18n";
 import { siteUrl } from "@/server/env";
 import { cn } from "@/lib/utils";
@@ -148,7 +147,6 @@ export default async function LocaleLayout({
         >
           {dict.nav.skipToContent}
         </a>
-        <ScrollProgress />
         <PageTransition />
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>

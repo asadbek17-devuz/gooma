@@ -8,7 +8,12 @@ export function useIntroReady(): boolean {
   useEffect(() => {
     if (document.documentElement.classList.contains("intro-seen")) return;
 
-    const frame = requestAnimationFrame(() => setReady(false));
+    // rAF can fire after the intro has already completed (e.g. a tab opened in
+    // the background runs timers but not frames). Re-check so the hero is never
+    // hidden after the completion event has passed.
+    const frame = requestAnimationFrame(() => {
+      if (!document.documentElement.classList.contains("intro-seen")) setReady(false);
+    });
 
     function onComplete() {
       setReady(true);

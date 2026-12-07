@@ -27,9 +27,9 @@ export function LoopLink({
       onClick={onClick}
       aria-label={ariaLabel}
       style={style}
-      aria-current={active ? "page" : undefined}
+      aria-current={active ? "location" : undefined}
       className={cn(
-        "group inline-flex items-center gap-1.5 align-middle text-fg transition-colors duration-200 hover:text-accent aria-[current=page]:text-accent",
+        "group inline-flex items-center gap-1.5 align-middle text-fg transition-colors duration-200 hover:text-accent aria-[current=location]:text-accent",
         className,
       )}
     >

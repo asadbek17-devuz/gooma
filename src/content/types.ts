@@ -43,8 +43,8 @@ export interface Dictionary {
     title: string;
     intro: string;
     cta: string;
+    secondary: string;
     scroll: string;
-    city: string;
   };
   about: {
     index: string;
@@ -91,12 +91,6 @@ export interface Dictionary {
       submit: string;
       submitting: string;
       note: string;
-      sentence: {
-        nameBefore: string;
-        contactBefore: string;
-        contactAfter: string;
-        messageBefore: string;
-      };
       honeypot: string;
       errors: {
         name: string;
@@ -111,6 +105,10 @@ export interface Dictionary {
       again: string;
     };
     contactsTitle: string;
+    steps: {
+      title: string;
+      items: { title: string; text: string }[];
+    };
     labels: {
       phone: string;
       telegram: string;
@@ -126,6 +124,8 @@ export interface Dictionary {
     rights: string;
     made: string;
     backToTop: string;
+    ctaTitle: string;
+    cta: string;
   };
   productPage: {
     back: string;

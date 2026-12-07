@@ -104,6 +104,30 @@ export function Contact({ locale, dict }: ContactProps) {
               </p>
             </Reveal>
 
+            <Reveal delay={0.06} className="mt-10 sm:mt-12 lg:mt-16">
+              <h3 className="mono-label text-[10px] text-[#0B0C0E]/60">{dict.contact.steps.title}</h3>
+              <ol className="mt-4 border-t border-[#0B0C0E]/15">
+                {dict.contact.steps.items.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className="grid grid-cols-[2.5rem_1fr] gap-x-3 border-b border-[#0B0C0E]/15 py-5"
+                  >
+                    <span className="mono-label pt-1 text-[11px] tabular-nums text-[#0B0C0E]/50">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <p className="text-[17px] font-semibold tracking-[-0.015em] sm:text-[18px]">
+                        {step.title}
+                      </p>
+                      <p className="mt-1 max-w-[38ch] text-[15px] leading-[1.5] text-[#0B0C0E]/70">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
             {rows.length > 0 ? (
               <Reveal delay={0.08} className="mt-10 sm:mt-12 lg:mt-16">
                 <h3 className="mono-label text-[10px] text-[#0B0C0E]/60">

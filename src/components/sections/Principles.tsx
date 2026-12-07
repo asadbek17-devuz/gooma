@@ -32,15 +32,15 @@ export function Principles({ dict }: PrinciplesProps) {
               </span>
             </div>
 
-            <div className="relative flex flex-1 items-center py-10 sm:py-16">
+            <div className="relative flex flex-1 flex-col justify-center gap-4 py-8 md:flex-row md:items-center md:gap-0 md:py-16">
               <span
                 aria-hidden
-                className="outline-number pointer-events-none absolute -left-[0.045em] top-1/2 -translate-y-1/2 select-none font-display text-[clamp(12rem,31vw,30rem)] font-semibold leading-none tracking-[-0.06em]"
+                className="outline-number pointer-events-none select-none font-display text-[clamp(6rem,30vw,9rem)] font-semibold leading-[0.8] tracking-[-0.06em] md:absolute md:-left-[0.045em] md:top-1/2 md:-translate-y-1/2 md:text-[clamp(12rem,31vw,30rem)] md:leading-none"
               >
                 0{index + 1}
               </span>
 
-              <div className="relative z-10 ml-auto w-full max-w-[34rem]">
+              <div className="relative z-10 w-full max-w-[34rem] md:ml-auto">
                 {index === 0 ? (
                   <p className="mono-label mb-6 text-[10px] text-[#0B0C0E]/45">
                     {dict.principles.intro}

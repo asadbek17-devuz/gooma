@@ -103,10 +103,11 @@ export function LoopButton(props: ButtonProps | LinkProps) {
     "transition-[transform,background-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.65,0,0.35,1)] hover:shadow-[var(--shadow-lift)] active:scale-[0.96] active:shadow-none active:duration-100",
     "focus-visible:outline-2 focus-visible:outline-offset-4",
     tone === "default" ? "focus-visible:outline-accent" : "focus-visible:outline-[#0B0C0E]",
-    variant === "primary" && "bg-fg text-bg",
-    variant === "ghost" && "border border-fg text-fg",
+    // cn() does not merge conflicting utilities, so each tone sets its own colors.
+    tone === "default" && variant === "primary" && "bg-fg text-bg",
+    tone === "default" && variant === "ghost" && "border border-fg text-fg",
     tone === "on-accent" && variant === "primary" && "bg-[#0B0C0E] text-white",
-    tone === "on-accent" && variant === "ghost" && "border-[#0B0C0E] text-[#0B0C0E]",
+    tone === "on-accent" && variant === "ghost" && "border border-[#0B0C0E] text-[#0B0C0E]",
     inactive && "pointer-events-none opacity-40 shadow-none",
     className,
   );

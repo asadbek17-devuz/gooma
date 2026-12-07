@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { LoopMark } from "@/components/ui/LoopMark";
 import { cn } from "@/lib/utils";
+import { AboutScrollVideo } from "./AboutScrollVideo";
 import { AboutVideo } from "./AboutVideo";
 import type { Dictionary } from "@/content/types";
 
@@ -141,15 +142,15 @@ export function About({ dict }: AboutProps) {
         </div>
       </div>
 
-      <div className="wrap relative pb-16 pt-6 sm:pb-28 sm:pt-12 lg:pb-32">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-white/15 pt-5 sm:pt-7">
-          <p className="mono-label text-[10px] text-white/55">{dict.about.videoLabel}</p>
-          <p className="mono-label text-[10px] text-white/35">{dict.hero.city}</p>
-        </div>
-        <div className="mt-5 sm:mt-7">
+      {reduced ? (
+        <div className="wrap relative pb-16 pt-6 sm:pb-28 sm:pt-12 lg:pb-32">
           <AboutVideo dict={dict} />
         </div>
-      </div>
+      ) : (
+        <div className="relative pb-16 sm:pb-28 lg:pb-32">
+          <AboutScrollVideo dict={dict} />
+        </div>
+      )}
     </section>
   );
 }

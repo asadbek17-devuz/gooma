@@ -32,6 +32,9 @@ export function Footer({ locale, dict }: FooterProps) {
     [0.08, 0.55],
     ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
   );
+  // The outline is drawn around the glyphs, so it would show as a halo around
+  // the filled logo. Fade it out as the fill completes.
+  const outlineOpacity = useTransform(scrollYProgress, [0.4, 0.55], [1, 0]);
 
   const social = [
     { key: "telegram", href: contacts.telegram },
@@ -62,11 +65,13 @@ export function Footer({ locale, dict }: FooterProps) {
               <Logo className="block h-auto w-full text-white" decorative />
             ) : (
               <>
-                <Logo
-                  variant="outline"
-                  className="block h-auto w-full text-white/25"
-                  decorative
-                />
+                <motion.div aria-hidden style={{ opacity: outlineOpacity }}>
+                  <Logo
+                    variant="outline"
+                    className="block h-auto w-full text-white/25"
+                    decorative
+                  />
+                </motion.div>
                 <motion.div
                   aria-hidden
                   className="absolute inset-0"
@@ -80,13 +85,13 @@ export function Footer({ locale, dict }: FooterProps) {
         </Link>
 
         <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/10 pt-10 sm:mt-16 sm:pt-12 lg:grid-cols-12 lg:gap-x-8">
-          <div className="col-span-2 lg:col-span-6">
+          <div className="col-span-2 lg:col-span-5">
             <p className="max-w-[32ch] font-display text-[clamp(1.4rem,1.1rem+1.4vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-white/80">
               {dict.footer.tagline}
             </p>
           </div>
 
-          <nav aria-label={dict.footer.nav} className="col-span-1 lg:col-span-3">
+          <nav aria-label={dict.footer.nav} className="col-span-1 lg:col-span-2 lg:col-start-7">
             <h2 className="mono-label mb-3 text-[10px] text-white/40">{dict.footer.nav}</h2>
             <ul className="flex flex-col items-start text-[15px]">
               {nav.map((item) => (
@@ -104,7 +109,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </nav>
 
           {availableSocial.length > 0 ? (
-            <div className="col-span-1 lg:col-span-3">
+            <div className="col-span-1 lg:col-span-2">
               <h2 className="mono-label mb-3 text-[10px] text-white/40">{dict.footer.social}</h2>
               <ul className="flex flex-col items-start text-[15px]">
                 {availableSocial.map((item) => (
@@ -123,6 +128,22 @@ export function Footer({ locale, dict }: FooterProps) {
               </ul>
             </div>
           ) : null}
+
+          <div className="col-span-2 lg:col-span-3 lg:col-start-10">
+            <h2 className="mono-label mb-3 text-[10px] text-white/40">{dict.footer.ctaTitle}</h2>
+            <Link
+              href={`/${locale}#contact`}
+              className="group inline-flex min-h-14 items-center gap-4 rounded-full border border-white/20 py-2 pl-6 pr-2 text-[15px] font-medium text-white transition-colors duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] hover:border-accent hover:bg-accent hover:text-[#0B0C0E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              {dict.footer.cta}
+              <span
+                aria-hidden
+                className="grid h-10 w-10 place-items-center rounded-full bg-white text-[#0B0C0E] transition-transform duration-300 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:-rotate-45 group-hover:bg-[#0B0C0E] group-hover:text-white"
+              >
+                →
+              </span>
+            </Link>
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-5 border-t border-white/10 pt-6 sm:mt-16 md:flex-row md:items-center md:justify-between">
