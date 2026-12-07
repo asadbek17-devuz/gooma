@@ -97,7 +97,8 @@ export async function POST(request: Request) {
       contact: parsed.data.contact,
       message: parsed.data.message,
     });
-  } catch {
+  } catch (error) {
+    console.error("contact: sendContact failed", error);
     return fail("server", 500);
   }
 
