@@ -210,6 +210,7 @@ export function Header({ locale, dict }: HeaderProps) {
     const ids: Record<string, string> = {
       about: "about",
       principles: "about",
+        depth: "about",
       products: "products",
       path: "path",
       contact: "contact",

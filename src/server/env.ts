@@ -12,7 +12,7 @@ const optionalString = z.preprocess(
 const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.preprocess(
     emptyToUndefined,
-    z.string().url().default("http://localhost:3000"),
+    z.string().url().default("https://goomaasadbek.vercel.app"),
   ),
   TELEGRAM_BOT_TOKEN: optionalString,
   TELEGRAM_CHAT_ID: optionalString,

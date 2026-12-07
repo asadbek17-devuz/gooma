@@ -266,6 +266,7 @@
   @media (prefers-reduced-motion: reduce) {
     .principle-panel {
       position: relative !important;
+      top: auto !important;
       min-height: auto !important;
     }
   }

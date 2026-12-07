@@ -63,6 +63,25 @@ export interface Dictionary {
     intro: string;
     items: Principle[];
   };
+  enter: {
+    label: string;
+    title: string;
+    intro: string;
+    prompt: string;
+    skip: string;
+    replay: string;
+    next: string;
+    previous: string;
+    academy: string;
+    verify: string;
+    verifyHint: string;
+    byteUnit: string;
+    received: string;
+    multi: string;
+    root: string;
+    sceneNames: [string, string, string, string, string, string, string, string];
+    captions: [string, string, string, string, string, string, string, string];
+  };
   products: {
     index: string;
     label: string;
